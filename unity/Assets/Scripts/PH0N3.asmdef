@@ -1,0 +1,10 @@
+{
+    "name": "PH0N3",
+    "rootNamespace": "PH0N3",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "autoReferenced": true,
+    "noEngineReferences": false
+}
