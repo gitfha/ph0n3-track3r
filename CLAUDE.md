@@ -1,6 +1,6 @@
 # PH0N3 TRACK3R
 
-An LLM-controlled LEGO Mindstorms EV3 robot (set 31313, TRACK3R chassis). An Android phone rides on the robot and is its brain: camera, microphone, speech output, Claude API calls. The app is built in **Unity (C#)** and talks to the EV3 over Bluetooth using LEGO **direct commands** on the stock firmware.
+An LLM-controlled LEGO Mindstorms EV3 robot (set 31313, TRACK3R chassis). An Android phone rides on the robot and is its brain: camera, microphone, speech output, Claude API calls. The app is built in **Unity 6.6 (6000.6.11f1), C#** and talks to the EV3 over Bluetooth using LEGO **direct commands** on the stock firmware.
 
 ## Repository layout
 
@@ -62,6 +62,7 @@ An LLM-controlled LEGO Mindstorms EV3 robot (set 31313, TRACK3R chassis). An And
 
 - EV3 Bluetooth menu: the **iPhone/iPad/iPod option must be OFF** for Android to connect. Pairing code 1234.
 - Unity ↔ Java byte arrays: pass and receive `sbyte[]`, cast with `(sbyte[])(Array)bytes`.
-- `PhoneHeading` uses the legacy `Input` class, so Player Settings → Active Input Handling must be "Both" (or port it to the Input System).
+- Use the **Input System package** (`UnityEngine.InputSystem`) for all input and sensors. The legacy `Input` class is deprecated in Unity 6.6, so don't use it. The `PH0N3` asmdef references `Unity.InputSystem`.
+- Avoid deprecated Unity APIs, e.g. use `FindFirstObjectByType`, not `FindObjectOfType`.
 - Reading a sensor port with nothing plugged in can make `READY_SI` wait and time out. Check the wiring before suspecting code.
 - **Never commit API keys.** The Claude API key is entered at runtime and stored on the device, or kept in a git-ignored file.

@@ -1,7 +1,9 @@
 {
     "name": "PH0N3",
     "rootNamespace": "PH0N3",
-    "references": [],
+    "references": [
+        "Unity.InputSystem"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

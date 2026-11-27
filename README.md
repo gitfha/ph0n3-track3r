@@ -4,12 +4,12 @@ A LEGO Mindstorms EV3 robot (set 31313) driven by an LLM agent running on an And
 
 ## Setup
 
-1. **Unity:** use Unity 2022.3 LTS or Unity 6 with Android Build Support.
+1. **Unity:** this project uses **Unity 6.6 (6000.6.11f1)** with Android Build Support, plus the **Input System** package (included by default in new Unity 6 projects; otherwise add it in Package Manager).
 2. In Unity Hub, choose **Add → Add project from disk** and select the `unity/` folder. Unity generates the missing project files on first open.
 3. **File → Build Settings → Android → Switch Platform**.
 4. **Player Settings → Android:**
    - Set Minimum API Level to 23 or higher.
-   - Set Active Input Handling to **Both**.
+   - Leave Active Input Handling on **Input System Package (New)**.
    - Under Publishing Settings, tick **Custom Main Manifest** and add these inside `<manifest>`:
      ```xml
      <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
@@ -17,7 +17,7 @@ A LEGO Mindstorms EV3 robot (set 31313) driven by an LLM agent running on an And
      <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
      ```
 5. **Project Settings → Editor:** set Version Control to Visible Meta Files and Asset Serialization to Force Text.
-6. Commit the generated `ProjectSettings/` and `Packages/`, but not `Library/`. The `.gitignore` takes care of that.
+6. Commit the generated `ProjectSettings/` (including `ProjectVersion.txt`, which pins the Unity version) and `Packages/`, but not `Library/`. The `.gitignore` takes care of that.
 
 ## Try it
 
