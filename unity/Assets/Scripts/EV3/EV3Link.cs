@@ -49,6 +49,9 @@ namespace PH0N3.EV3
         public void RunDegrees(byte ports, int speedPct, int degrees) => Send(EV3Commands.StepSpeed(ports, speedPct, degrees));
         public void Stop(byte ports = EV3Commands.AllMotors) => Send(EV3Commands.Stop(ports));
 
+        public float ReadBatteryVolts() =>
+            EV3Commands.ParseFloat(Request(EV3Commands.BatteryVoltage(0), 4));
+
         public float ReadSensor(int sensorPort, int mode = 0) =>
             EV3Commands.ParseFloat(Request(EV3Commands.ReadSi(sensorPort, mode, 0), 4));
 

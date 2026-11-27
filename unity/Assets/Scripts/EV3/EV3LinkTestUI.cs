@@ -22,6 +22,7 @@ namespace PH0N3.EV3
 
         void Start()
         {
+            EnsureCamera();
             if (Application.platform != RuntimePlatform.Android) { Log("Android only: build to the phone."); return; }
             ev3 = new EV3Link();
             if (!EV3Link.HasPermission()) EV3Link.RequestPermission();
@@ -35,7 +36,7 @@ namespace PH0N3.EV3
             if (live && s == "connected" && Time.time > nextPoll)
             {
                 nextPoll = Time.time + 0.25f;
-                Try(() =>
+                TryOrStopLive(() =>
                 {
                     var snap = ev3.Snapshot(RobotConfig.IrPort, RobotConfig.TouchPort, RobotConfig.ColorPort, RobotConfig.Tracks);
                     Log($"IR {snap.IrProximityPct:0}%  touch {snap.Touch:0}  floor {snap.ReflectedPct:0}%  busy {snap.MotorsBusy}");
@@ -67,6 +68,8 @@ namespace PH0N3.EV3
                 else
                 {
                     if (GUILayout.Button("1. Beep", GUILayout.Height(h))) Try(() => ev3.Beep());
+                    if (GUILayout.Button("1b. Ping (battery voltage, no sensors needed)", GUILayout.Height(h)))
+                        Try(() => Log($"reply OK: battery {ev3.ReadBatteryVolts():0.00} V"));
                     GUILayout.BeginHorizontal();
                     if (GUILayout.Button("2. Fwd 1 s", GUILayout.Height(h))) Try(() => ev3.RunTimed(RobotConfig.Tracks, 30, 1000));
                     if (GUILayout.Button("Back 1 s", GUILayout.Height(h))) Try(() => ev3.RunTimed(RobotConfig.Tracks, -30, 1000));
@@ -88,6 +91,26 @@ namespace PH0N3.EV3
         void Try(Action a)
         {
             try { a(); } catch (Exception e) { Log("failed: " + e.Message); }
+        }
+
+        void TryOrStopLive(Action a)
+        {
+            try { a(); }
+            catch (Exception e)
+            {
+                live = false;   // don't flood the log with the same error
+                Log("live snapshot stopped: " + e.Message + " (check sensors on ports 1, 3, 4)");
+            }
+        }
+
+        // IMGUI needs a camera that clears the screen, otherwise old text smears
+        public static void EnsureCamera()
+        {
+            if (Camera.main != null) return;
+            var go = new GameObject("UI Camera") { tag = "MainCamera" };
+            var cam = go.AddComponent<Camera>();
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = Color.black;
         }
 
         void Log(string m)

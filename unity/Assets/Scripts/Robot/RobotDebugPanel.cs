@@ -35,6 +35,7 @@ namespace PH0N3.Robot
             }
             else
             {
+                EV3LinkTestUI.EnsureCamera();
                 link = new EV3Link();
                 heading = gameObject.AddComponent<PhoneHeading>();
                 if (!EV3Link.HasPermission()) EV3Link.RequestPermission();

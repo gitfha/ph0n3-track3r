@@ -77,6 +77,13 @@ namespace PH0N3.EV3
         public static List<byte> ReadSi(int sensorPort, int mode, int gvOffset) =>
             Body(new byte[] { 0x99, 0x1D }, Par(0), Par(sensorPort), Par(0), Par(mode), Par(1), GV(gvOffset));
 
+        /// <summary>
+        /// opUI_READ GET_VBATT: battery voltage as float (4 bytes) into global offset.
+        /// Needs no sensors, so it isolates "do replies work at all?" from wiring problems.
+        /// </summary>
+        public static List<byte> BatteryVoltage(int gvOffset) =>
+            Body(new byte[] { 0x81, 0x01 }, GV(gvOffset));
+
         /// <summary>opOUTPUT_TEST: busy flag (1 byte) into global offset.</summary>
         public static List<byte> TestBusy(byte ports, int gvOffset) =>
             Body(new byte[] { 0xA9 }, Par(0), Par(ports), GV(gvOffset));
