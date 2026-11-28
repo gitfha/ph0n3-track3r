@@ -7,7 +7,7 @@ using UnityEngine;
 namespace PH0N3.Robot
 {
     /// <summary>
-    /// Real robot: car-like EV3 (rear-wheel drive motor + steering motor) over
+    /// Real robot: car-like EV3 (front-wheel drive + front steering) over
     /// Bluetooth, phone gyro for heading. Every motor command is self-terminating
     /// (degrees or time); while the drive motor runs we poll one sensor snapshot
     /// per round trip and stop on any Safety hazard.

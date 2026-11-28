@@ -6,8 +6,8 @@ The full build guide is the PH0N3 TRACK3R doc. Export it to `docs/` as Markdown 
 
 The tracked TRACK3R design was replaced by a **car-like build**:
 
-- **Rear axle:** a large motor drives both rear wheels through a differential.
-- **Front:** a second motor steers the front wheels through a gear train. There are end stops at full left and right lock.
+- **Front axle:** driven *and* steered. One motor drives both front wheels through a differential; a second motor steers them. There are end stops at full left and right lock.
+- **Rear wheels:** roll freely (not driven).
 - **Turning:** the car can't turn in place. Every turn is a forward arc at full lock. The minimum turn radius matters for planning in tight spaces.
 - **Phone tilt:** none yet (`HasTiltMotor = false`). The third motor (port D) could add it later.
 - **Sensors:** same as before: IR facing forward, a bumper on the touch sensor, and the color sensor facing down at the front.
@@ -19,7 +19,7 @@ Check these against your wiring; they're set in `RobotConfig.cs`.
 | Brick port | Code | Device |
 |---|---|---|
 | A | `SteerMotor` (0x01) | Steering motor |
-| B | `DriveMotor` (0x02) | Drive motor, rear wheels |
+| B | `DriveMotor` (0x02) | Drive motor, front wheels |
 | C | — | free |
 | D | `TiltMotor` (0x08) | free (phone tilt later) |
 | 1 | sensor 0 | Touch sensor (bumper) |

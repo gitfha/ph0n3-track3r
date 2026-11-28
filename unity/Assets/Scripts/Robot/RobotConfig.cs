@@ -6,14 +6,14 @@ namespace PH0N3.Robot
     /// Single source of truth for ports, safety limits and calibration.
     /// Port map: see docs/hardware.md. Values marked CALIBRATE are placeholders.
     ///
-    /// Drivetrain: car-like. One motor drives the rear wheels (through a
-    /// differential), one motor steers the front wheels. The robot cannot turn
-    /// in place: turns are forward arcs.
+    /// Drivetrain: car-like, front-wheel drive. The front axle is both driven
+    /// (drive motor through a differential) and steered (steering motor); the
+    /// rear wheels roll freely. The robot cannot turn in place: turns are forward arcs.
     /// </summary>
     public static class RobotConfig
     {
         // ---- Ports (motor bit masks; sensor ports are 0-based: brick port 1 = 0)
-        public const byte DriveMotor = EV3Commands.PortB;   // CHECK: rear-wheel drive motor
+        public const byte DriveMotor = EV3Commands.PortB;   // CHECK: drive motor (front wheels)
         public const byte SteerMotor = EV3Commands.PortA;   // CHECK: steering motor
         public const byte TiltMotor = EV3Commands.PortD;    // phone tilt, only if HasTiltMotor
         public const bool HasTiltMotor = false;

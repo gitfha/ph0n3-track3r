@@ -1,6 +1,6 @@
 # PH0N3 TRACK3R
 
-An LLM-controlled LEGO Mindstorms EV3 robot (set 31313, custom **car-like build**: rear-wheel drive + front steering). An Android phone rides on the robot and is its brain: camera, microphone, speech output, Claude API calls. The app is built in **Unity 6.6 (6000.6.11f1), C#** and talks to the EV3 over Bluetooth using LEGO **direct commands** on the stock firmware.
+An LLM-controlled LEGO Mindstorms EV3 robot (set 31313, custom **car-like build**: front-wheel drive + front steering, free-rolling rear wheels). An Android phone rides on the robot and is its brain: camera, microphone, speech output, Claude API calls. The app is built in **Unity 6.6 (6000.6.11f1), C#** and talks to the EV3 over Bluetooth using LEGO **direct commands** on the stock firmware.
 
 ## Repository layout
 
@@ -35,7 +35,7 @@ An LLM-controlled LEGO Mindstorms EV3 robot (set 31313, custom **car-like build*
 
 ## Hardware facts
 
-- **Car-like drivetrain**: A = steering motor (end stops at full lock), B = drive motor (rear wheels via differential). C free, D reserved for phone tilt (`HasTiltMotor = false`).
+- **Car-like drivetrain**: A = steering motor (end stops at full lock), B = drive motor (front wheels via differential; the front axle is driven and steered, rear wheels roll freely). C free, D reserved for phone tilt (`HasTiltMotor = false`).
 - **The robot cannot turn in place.** `TurnAsync` is a forward arc at full lock (radius `MinTurnRadiusCm`), so turns need space and are checked like forward moves. `DriveAsync` centres the steering first.
 - Steering position is tracked in software (motor degrees from centre, + = left) and homed once by pushing gently into the left end stop (timed command).
 - Sensors (0-based in code, brick label in brackets): 0 = touch bumper [1], 2 = color facing down [3], 3 = infrared [4]. Brick port 2 is free.
