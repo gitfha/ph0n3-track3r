@@ -35,7 +35,7 @@ namespace PH0N3.Robot
 
         // ---- Drive calibration
         public const float DriveDegPerCm = 33f;    // CALIBRATE: motor degrees per cm (drive 100 cm, adjust)
-        public const int DriveMotorSign = 1;       // CALIBRATE: flip if "forward" drives backwards
+        public const int DriveMotorSign = -1;      // calibrated: this build drives backwards with +1
 
         // ---- Steering calibration
         public const float SteerRangeMotorDeg = 180f;  // CALIBRATE: motor degrees from full left to full right lock

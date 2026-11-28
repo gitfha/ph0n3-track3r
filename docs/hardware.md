@@ -31,7 +31,7 @@ Check these against your wiring; they're set in `RobotConfig.cs`.
 
 All values are in `RobotConfig.cs` and are placeholders until measured. Use `EV3LinkTestUI` for the directions, then `RobotDebugPanel` (with the simulator off) for the rest.
 
-- [ ] `DriveMotorSign`: "Drive fwd 1 s" must drive forward. If it goes backward, flip the sign.
+- [x] `DriveMotorSign` (= -1): "Drive fwd 1 s" must drive forward. If it goes backward, flip the sign.
 - [ ] `SteerSign`: "Steer left" must turn the front wheels left. If they turn right, flip the sign.
 - [ ] `SteerRangeMotorDeg`: steer by hand to full left, mark the motor hub, steer to full right, and count the motor degrees in between. If the motor is geared down, it can be more than one turn.
 - [ ] `DriveDegPerCm`: drive 100 cm (Fwd 20 five times), measure the real distance, then new value = old value × 100 ÷ measured cm.
