@@ -51,7 +51,7 @@ An LLM-controlled LEGO Mindstorms EV3 robot (set 31313, TRACK3R chassis). An And
 
 ## Status / milestones
 
-1. [x] Bluetooth link test (`EV3LinkTestUI`)
+1. [x] Bluetooth link test (`EV3LinkTestUI`) — verified on real hardware (brick FW V1.01H): connect, beep, motors, battery ping, sensor reads
 2. [ ] `IRobot` + `SimRobot` + `EV3Robot` with safety loop (scaffolded, not yet hardware-tested; calibration values are placeholders)
 3. [ ] Claude agent loop with tool use (`drive`, `turn`, `tilt`, `sensors`, `speak`, `stop`), text only, tested against `SimRobot`
 4. [ ] `look` tool: phone camera (`WebCamTexture`) / sim `RobotCamera` → JPEG → Claude vision
@@ -60,6 +60,7 @@ An LLM-controlled LEGO Mindstorms EV3 robot (set 31313, TRACK3R chassis). An And
 
 ## Gotchas
 
+- **Weak brick batteries** cause hard-to-read failures: missing Bluetooth menu options, commands silently ignored, reply timeouts. Brick status light should be green, not solid orange. Check batteries before debugging Bluetooth.
 - EV3 Bluetooth menu: the **iPhone/iPad/iPod option must be OFF** for Android to connect. Pairing code 1234.
 - Unity ↔ Java byte arrays: pass and receive `sbyte[]`, cast with `(sbyte[])(Array)bytes`.
 - Use the **Input System package** (`UnityEngine.InputSystem`) for all input and sensors. The legacy `Input` class is deprecated in Unity 6.6, so don't use it. The `PH0N3` asmdef references `Unity.InputSystem`.

@@ -17,6 +17,9 @@ namespace PH0N3.Robot
         public const int ColorPort = 2;   // brick port 3
         public const int IrPort = 3;      // brick port 4
 
+        // ---- Sound
+        public const int BeepVolumePct = 10;               // brick speaker is very loud at 50 %
+
         // ---- Safety limits
         public const float MaxDriveCm = 100f;
         public const float MaxTurnDeg = 360f;

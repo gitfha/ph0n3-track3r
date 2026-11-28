@@ -67,7 +67,7 @@ namespace PH0N3.EV3
                 }
                 else
                 {
-                    if (GUILayout.Button("1. Beep", GUILayout.Height(h))) Try(() => ev3.Beep());
+                    if (GUILayout.Button("1. Beep", GUILayout.Height(h))) Try(() => ev3.Beep(volumePct: RobotConfig.BeepVolumePct));
                     if (GUILayout.Button("1b. Ping (battery voltage, no sensors needed)", GUILayout.Height(h)))
                         Try(() => Log($"reply OK: battery {ev3.ReadBatteryVolts():0.00} V"));
                     GUILayout.BeginHorizontal();

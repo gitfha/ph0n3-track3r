@@ -44,7 +44,7 @@ namespace PH0N3.EV3
         }
 
         // ------------------------------------------------------------ convenience
-        public void Beep(int freqHz = 1000, int ms = 300, int volumePct = 50) => Send(EV3Commands.Tone(volumePct, freqHz, ms));
+        public void Beep(int freqHz = 1000, int ms = 300, int volumePct = 10) => Send(EV3Commands.Tone(volumePct, freqHz, ms));
         public void RunTimed(byte ports, int speedPct, int ms) => Send(EV3Commands.TimeSpeed(ports, speedPct, ms));
         public void RunDegrees(byte ports, int speedPct, int degrees) => Send(EV3Commands.StepSpeed(ports, speedPct, degrees));
         public void Stop(byte ports = EV3Commands.AllMotors) => Send(EV3Commands.Stop(ports));
