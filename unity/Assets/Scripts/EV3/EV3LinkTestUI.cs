@@ -22,6 +22,7 @@ namespace PH0N3.EV3
 
         void Start()
         {
+            EnsureCamera();
             if (Application.platform != RuntimePlatform.Android) { Log("Android only: build to the phone."); return; }
             ev3 = new EV3Link();
             if (!EV3Link.HasPermission()) EV3Link.RequestPermission();
@@ -35,9 +36,9 @@ namespace PH0N3.EV3
             if (live && s == "connected" && Time.time > nextPoll)
             {
                 nextPoll = Time.time + 0.25f;
-                Try(() =>
+                TryOrStopLive(() =>
                 {
-                    var snap = ev3.Snapshot(RobotConfig.IrPort, RobotConfig.TouchPort, RobotConfig.ColorPort, RobotConfig.Tracks);
+                    var snap = ev3.Snapshot(RobotConfig.IrPort, RobotConfig.TouchPort, RobotConfig.ColorPort, RobotConfig.DriveMotor);
                     Log($"IR {snap.IrProximityPct:0}%  touch {snap.Touch:0}  floor {snap.ReflectedPct:0}%  busy {snap.MotorsBusy}");
                     if (snap.Touch > 0.5f || snap.IrProximityPct < RobotConfig.IrStopPct) ev3.Stop();
                 });
@@ -66,16 +67,22 @@ namespace PH0N3.EV3
                 }
                 else
                 {
-                    if (GUILayout.Button("1. Beep", GUILayout.Height(h))) Try(() => ev3.Beep());
+                    if (GUILayout.Button("1. Beep", GUILayout.Height(h))) Try(() => ev3.Beep(volumePct: RobotConfig.BeepVolumePct));
+                    if (GUILayout.Button("1b. Ping (battery voltage, no sensors needed)", GUILayout.Height(h)))
+                        Try(() => Log($"reply OK: battery {ev3.ReadBatteryVolts():0.00} V"));
                     GUILayout.BeginHorizontal();
-                    if (GUILayout.Button("2. Fwd 1 s", GUILayout.Height(h))) Try(() => ev3.RunTimed(RobotConfig.Tracks, 30, 1000));
-                    if (GUILayout.Button("Back 1 s", GUILayout.Height(h))) Try(() => ev3.RunTimed(RobotConfig.Tracks, -30, 1000));
-                    if (GUILayout.Button("Tilt A", GUILayout.Height(h))) Try(() => ev3.RunTimed(RobotConfig.TiltMotor, 20, 300));
+                    if (GUILayout.Button("2. Drive fwd 1 s", GUILayout.Height(h))) Try(() => ev3.RunTimed(RobotConfig.DriveMotor, RobotConfig.DriveMotorSign * 30, 1000));
+                    if (GUILayout.Button("Back 1 s", GUILayout.Height(h))) Try(() => ev3.RunTimed(RobotConfig.DriveMotor, -RobotConfig.DriveMotorSign * 30, 1000));
+                    GUILayout.EndHorizontal();
+                    GUILayout.BeginHorizontal();
+                    // short, gentle timed nudges: safe even against the steering end stop
+                    if (GUILayout.Button("Steer left", GUILayout.Height(h))) Try(() => ev3.RunTimed(RobotConfig.SteerMotor, RobotConfig.SteerSign * 20, 300));
+                    if (GUILayout.Button("Steer right", GUILayout.Height(h))) Try(() => ev3.RunTimed(RobotConfig.SteerMotor, -RobotConfig.SteerSign * 20, 300));
                     GUILayout.EndHorizontal();
                     if (GUILayout.Button("3. Read sensors", GUILayout.Height(h)))
                         Try(() => Log($"IR {ev3.ReadSensor(RobotConfig.IrPort):0}%  touch {ev3.ReadSensor(RobotConfig.TouchPort):0}  floor {ev3.ReadSensor(RobotConfig.ColorPort):0}%"));
                     live = GUILayout.Toggle(live, " 4. Live snapshot + auto-stop", GUILayout.Height(h));
-                    if (GUILayout.Button("STOP", GUILayout.Height(h * 1.3f))) Try(() => ev3.Stop());
+                    if (GUILayout.Button("STOP", GUILayout.Height(h * 1.3f))) Try(() => ev3.Stop(RobotConfig.AllMotors));
                     if (GUILayout.Button("Disconnect", GUILayout.Height(h))) Try(ev3.Dispose);
                 }
             }
@@ -88,6 +95,26 @@ namespace PH0N3.EV3
         void Try(Action a)
         {
             try { a(); } catch (Exception e) { Log("failed: " + e.Message); }
+        }
+
+        void TryOrStopLive(Action a)
+        {
+            try { a(); }
+            catch (Exception e)
+            {
+                live = false;   // don't flood the log with the same error
+                Log("live snapshot stopped: " + e.Message + " (check sensors on ports 1, 3, 4)");
+            }
+        }
+
+        // IMGUI needs a camera that clears the screen, otherwise old text smears
+        public static void EnsureCamera()
+        {
+            if (Camera.main != null) return;
+            var go = new GameObject("UI Camera") { tag = "MainCamera" };
+            var cam = go.AddComponent<Camera>();
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = Color.black;
         }
 
         void Log(string m)

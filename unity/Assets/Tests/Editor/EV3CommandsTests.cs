@@ -41,6 +41,13 @@ namespace PH0N3.Tests
         }
 
         [Test]
+        public void BatteryVoltage_WithReply_FourGlobalBytes()
+        {
+            var p = EV3Commands.Packet(2, true, 4, EV3Commands.BatteryVoltage(0));
+            Assert.AreEqual("08 00 02 00 00 04 00 81 01 60", Hex(p));
+        }
+
+        [Test]
         public void Snapshot_UsesDistinctGlobalOffsets()
         {
             var body = EV3Commands.Snapshot(3, 0, 2, EV3Commands.PortB | EV3Commands.PortC);

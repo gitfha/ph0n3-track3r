@@ -35,6 +35,7 @@ namespace PH0N3.Robot
             }
             else
             {
+                EV3LinkTestUI.EnsureCamera();
                 link = new EV3Link();
                 heading = gameObject.AddComponent<PhoneHeading>();
                 if (!EV3Link.HasPermission()) EV3Link.RequestPermission();
@@ -62,8 +63,9 @@ namespace PH0N3.Robot
             {
                 GUILayout.Label($"{robot.Name}{(busy ? " — moving…" : "")}");
                 Row(h, ("Fwd 20", c => robot.DriveAsync(20, 30, c)), ("Back 20", c => robot.DriveAsync(-20, 30, c)));
-                Row(h, ("Left 90", c => robot.TurnAsync(90, 25, c)), ("Right 90", c => robot.TurnAsync(-90, 25, c)));
-                Row(h, ("Tilt -20", c => robot.TiltAsync(-20, c)), ("Tilt 0", c => robot.TiltAsync(0, c)), ("Tilt +15", c => robot.TiltAsync(15, c)));
+                Row(h, ("Left 90 (arc)", c => robot.TurnAsync(90, 25, c)), ("Right 90 (arc)", c => robot.TurnAsync(-90, 25, c)));
+                if (RobotConfig.HasTiltMotor)
+                    Row(h, ("Tilt -20", c => robot.TiltAsync(-20, c)), ("Tilt 0", c => robot.TiltAsync(0, c)), ("Tilt +15", c => robot.TiltAsync(15, c)));
                 if (GUILayout.Button("Sensors", GUILayout.Height(h))) Safe(() => Log(robot.ReadSensors().ToString()));
                 if (GUILayout.Button("STOP", GUILayout.Height(h * 1.3f)))
                 {

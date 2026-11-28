@@ -5,7 +5,8 @@ using UnityEngine;
 namespace PH0N3.Robot
 {
     /// <summary>
-    /// Simulated robot for the Unity Editor (1 unit = 1 m). Sensors are raycasts
+    /// Simulated car-like robot for the Unity Editor (1 unit = 1 m). Turns are
+    /// forward arcs at RobotConfig.MinTurnRadiusCm, like the real steering. Sensors are raycasts
     /// that mimic the real ones; movement is kinematic. Uses the same Safety rules
     /// as EV3Robot. Built automatically by SimRoomBuilder.
     /// </summary>
@@ -13,8 +14,6 @@ namespace PH0N3.Robot
     {
         [Tooltip("Speed in cm/s at 100% motor power")]
         public float cmPerSecAt100 = 40f;
-        [Tooltip("Turn rate in deg/s at 100% motor power")]
-        public float degPerSecAt100 = 180f;
         public Transform tiltPivot;      // camera mount, rotated by TiltAsync
 
         const float HalfLength = 0.135f;  // TRACK3R is ~27 cm long
@@ -57,20 +56,29 @@ namespace PH0N3.Robot
                 step => transform.position += transform.forward * (sign * step / 100f));
         }
 
+        /// <summary>Car-like: a forward arc at full lock (radius RobotConfig.MinTurnRadiusCm).</summary>
         public Task<MoveResult> TurnAsync(float degrees, int speedPct = 25, CancellationToken ct = default)
         {
             degrees = Safety.Clamp(degrees, -RobotConfig.MaxTurnDeg, RobotConfig.MaxTurnDeg);
             float sign = Mathf.Sign(degrees);
-            float rate = Safety.ClampSpeed(speedPct) / 100f * degPerSecAt100;
-            return Run(MotionKind.Turn, Mathf.Abs(degrees), rate, ct, step =>
+            float radiusCm = RobotConfig.MinTurnRadiusCm;
+            float arcCm = Mathf.Abs(degrees) * Mathf.Deg2Rad * radiusCm;
+            float speed = Safety.ClampSpeed(speedPct) / 100f * cmPerSecAt100;   // cm/s along the arc
+            return Run(MotionKind.Forward, arcCm, speed, ct, stepCm =>
             {
-                transform.Rotate(Vector3.up, -sign * step, Space.World);   // Unity Y is clockwise from above
-                heading += sign * step;
+                float dDeg = stepCm / radiusCm * Mathf.Rad2Deg;
+                // move along the chord at the mid-angle, then rotate
+                transform.Rotate(Vector3.up, -sign * dDeg / 2f, Space.World);   // Unity Y is clockwise from above
+                transform.position += transform.forward * (stepCm / 100f);
+                transform.Rotate(Vector3.up, -sign * dDeg / 2f, Space.World);
+                heading += sign * dDeg;
             });
         }
 
         public async Task<MoveResult> TiltAsync(float targetDeg, CancellationToken ct = default)
         {
+            if (!RobotConfig.HasTiltMotor)
+                return MoveResult.Of(MoveStatus.Refused, ReadSensors(), "this build has no tilt motor");
             tilt = Safety.Clamp(targetDeg, RobotConfig.TiltMinDeg, RobotConfig.TiltMaxDeg);
             if (tiltPivot) tiltPivot.localRotation = Quaternion.Euler(-tilt, 0, 0);
             await Task.Delay(300, ct);
