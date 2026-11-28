@@ -38,7 +38,7 @@ namespace PH0N3.EV3
                 nextPoll = Time.time + 0.25f;
                 TryOrStopLive(() =>
                 {
-                    var snap = ev3.Snapshot(RobotConfig.IrPort, RobotConfig.TouchPort, RobotConfig.ColorPort, RobotConfig.Tracks);
+                    var snap = ev3.Snapshot(RobotConfig.IrPort, RobotConfig.TouchPort, RobotConfig.ColorPort, RobotConfig.DriveMotor);
                     Log($"IR {snap.IrProximityPct:0}%  touch {snap.Touch:0}  floor {snap.ReflectedPct:0}%  busy {snap.MotorsBusy}");
                     if (snap.Touch > 0.5f || snap.IrProximityPct < RobotConfig.IrStopPct) ev3.Stop();
                 });
@@ -71,14 +71,18 @@ namespace PH0N3.EV3
                     if (GUILayout.Button("1b. Ping (battery voltage, no sensors needed)", GUILayout.Height(h)))
                         Try(() => Log($"reply OK: battery {ev3.ReadBatteryVolts():0.00} V"));
                     GUILayout.BeginHorizontal();
-                    if (GUILayout.Button("2. Fwd 1 s", GUILayout.Height(h))) Try(() => ev3.RunTimed(RobotConfig.Tracks, 30, 1000));
-                    if (GUILayout.Button("Back 1 s", GUILayout.Height(h))) Try(() => ev3.RunTimed(RobotConfig.Tracks, -30, 1000));
-                    if (GUILayout.Button("Tilt A", GUILayout.Height(h))) Try(() => ev3.RunTimed(RobotConfig.TiltMotor, 20, 300));
+                    if (GUILayout.Button("2. Drive fwd 1 s", GUILayout.Height(h))) Try(() => ev3.RunTimed(RobotConfig.DriveMotor, RobotConfig.DriveMotorSign * 30, 1000));
+                    if (GUILayout.Button("Back 1 s", GUILayout.Height(h))) Try(() => ev3.RunTimed(RobotConfig.DriveMotor, -RobotConfig.DriveMotorSign * 30, 1000));
+                    GUILayout.EndHorizontal();
+                    GUILayout.BeginHorizontal();
+                    // short, gentle timed nudges: safe even against the steering end stop
+                    if (GUILayout.Button("Steer left", GUILayout.Height(h))) Try(() => ev3.RunTimed(RobotConfig.SteerMotor, RobotConfig.SteerSign * 20, 300));
+                    if (GUILayout.Button("Steer right", GUILayout.Height(h))) Try(() => ev3.RunTimed(RobotConfig.SteerMotor, -RobotConfig.SteerSign * 20, 300));
                     GUILayout.EndHorizontal();
                     if (GUILayout.Button("3. Read sensors", GUILayout.Height(h)))
                         Try(() => Log($"IR {ev3.ReadSensor(RobotConfig.IrPort):0}%  touch {ev3.ReadSensor(RobotConfig.TouchPort):0}  floor {ev3.ReadSensor(RobotConfig.ColorPort):0}%"));
                     live = GUILayout.Toggle(live, " 4. Live snapshot + auto-stop", GUILayout.Height(h));
-                    if (GUILayout.Button("STOP", GUILayout.Height(h * 1.3f))) Try(() => ev3.Stop());
+                    if (GUILayout.Button("STOP", GUILayout.Height(h * 1.3f))) Try(() => ev3.Stop(RobotConfig.AllMotors));
                     if (GUILayout.Button("Disconnect", GUILayout.Height(h))) Try(ev3.Dispose);
                 }
             }
