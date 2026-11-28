@@ -66,6 +66,7 @@ An LLM-controlled LEGO Mindstorms EV3 robot (set 31313, custom **car-like build*
 - EV3 Bluetooth menu: the **iPhone/iPad/iPod option must be OFF** for Android to connect. Pairing code 1234.
 - Unity ↔ Java byte arrays: pass and receive `sbyte[]`, cast with `(sbyte[])(Array)bytes`.
 - Use the **Input System package** (`UnityEngine.InputSystem`) for all input and sensors. The legacy `Input` class is deprecated in Unity 6.6, so don't use it. The `PH0N3` asmdef references `Unity.InputSystem`.
-- Avoid deprecated Unity APIs, e.g. use `FindFirstObjectByType`, not `FindObjectOfType`.
+- Avoid deprecated Unity APIs: use `FindAnyObjectByType` (both `FindObjectOfType` and `FindFirstObjectByType` are deprecated in 6.6).
+- Feature switches in `RobotConfig` are `static readonly bool`, not `const`, so code behind a disabled switch doesn't trigger CS0162 "unreachable code" warnings. Keep the Console free of warnings.
 - Reading a sensor port with nothing plugged in can make `READY_SI` wait and time out. Check the wiring before suspecting code.
 - **Never commit API keys.** The Claude API key is entered at runtime and stored on the device, or kept in a git-ignored file.

@@ -30,7 +30,7 @@ namespace PH0N3.Robot
             bool onPhone = Application.platform == RuntimePlatform.Android;
             if (useSimulator || !onPhone)
             {
-                robot = FindFirstObjectByType<SimRobot>() ?? SimRoomBuilder.Build();
+                robot = FindAnyObjectByType<SimRobot>() ?? SimRoomBuilder.Build();
                 Log("Simulator ready");
             }
             else

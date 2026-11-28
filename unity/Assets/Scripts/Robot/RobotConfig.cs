@@ -16,7 +16,7 @@ namespace PH0N3.Robot
         public const byte DriveMotor = EV3Commands.PortB;   // CHECK: drive motor (front wheels)
         public const byte SteerMotor = EV3Commands.PortA;   // CHECK: steering motor
         public const byte TiltMotor = EV3Commands.PortD;    // phone tilt, only if HasTiltMotor
-        public const bool HasTiltMotor = false;
+        public static readonly bool HasTiltMotor = false;   // readonly, not const: avoids "unreachable code" warnings
         public const byte AllMotors = DriveMotor | SteerMotor | TiltMotor;
         public const int TouchPort = 0;   // brick port 1
         public const int ColorPort = 2;   // brick port 3
@@ -42,7 +42,7 @@ namespace PH0N3.Robot
         public const float SteerLockFraction = 0.9f;   // turn to 90 % of lock, don't grind against the stop
         public const int SteerSign = 1;                // CALIBRATE: flip if "left" steers right
         public const int SteerSpeedPct = 25;
-        public const bool SteerHomeByEndStop = true;   // at startup: push gently to the left stop, then centre
+        public static readonly bool SteerHomeByEndStop = true;  // at startup: push gently to the left stop, then centre
         public const int SteerHomePowerPct = 20;
         public const int SteerHomeMs = 700;
         public const float MinTurnRadiusCm = 40f;      // CALIBRATE: radius at full lock (used without gyro + in sim)

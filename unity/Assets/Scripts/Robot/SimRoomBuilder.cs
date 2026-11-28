@@ -51,7 +51,7 @@ namespace PH0N3.Robot
                 mainGo.transform.position = new Vector3(0, 1.4f, -1.4f);
                 mainGo.transform.LookAt(Vector3.zero);
             }
-            if (Object.FindFirstObjectByType<Light>() == null)
+            if (Object.FindAnyObjectByType<Light>() == null)
             {
                 var light = new GameObject("Light").AddComponent<Light>();
                 light.type = LightType.Directional;
